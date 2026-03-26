@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Magdum - Chinese Fusion Menu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Smart & Cool Dark Mode Theme */
+        :root {
+            --bg-dark: #0f0c0a;
+            --bg-card: #1a1512;
+            --bg-alt: #14100d;
+            --text-main: #fdfbf7;
+            --text-muted: #b5a496;
+            --accent-gold: #d4af37;
+            --accent-hover: #e4b313;
+            --border-color: #2e241d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background: var(--bg-dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(15, 12, 10, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 1rem 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 80px;
+            object-fit: contain;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.2));
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4));
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 8rem 0;
+            background: linear-gradient(135deg, rgba(26, 21, 18, 0.8) 0%, rgba(15, 12, 10, 0.95) 100%), 
+                        url('https://images.unsplash.com/photo-1552611052-3ba9d7397f90?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            color: var(--text-main);
+            margin: 2rem 20px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            border: 1px solid var(--border-color);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #fff, var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+
+        .menu-section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3.5rem;
+            color: var(--text-main);
+            position: relative;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--accent-gold);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .menu-item {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            border: 1px solid var(--border-color);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 15px rgba(212, 175, 55, 0.1);
+            border-color: #3d3228;
+        }
+
+        .menu-image {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.6s ease;
+            filter: brightness(0.9);
+        }
+
+        .menu-item:hover .menu-image {
+            transform: scale(1.08);
+            filter: brightness(1.1);
+        }
+
+        .menu-content {
+            padding: 2rem 1.5rem;
+        }
+
+        .item-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .item-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        .item-desc {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .item-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            background: #251d18;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        /* Modern Outline Button Style */
+        .add-btn {
+            width: 100%;
+            padding: 1rem;
+            background: transparent;
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .add-btn:hover {
+            background: var(--accent-gold);
+            color: var(--bg-dark);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .order-section {
+            background: linear-gradient(135deg, #1a1512 0%, #0f0c0a 100%);
+            padding: 6rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 4rem 20px;
+            border: 1px solid var(--accent-gold);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.05);
+        }
+
+        .order-btn {
+            display: inline-block;
+            padding: 1.2rem 3.5rem;
+            background: var(--accent-gold);
+            color: var(--bg-dark);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .order-btn:hover {
+            background: var(--text-main);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        footer {
+            background: #0a0806;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <img src="assets/Images/cafemaqdoom.png.png" alt="Cafe Magdum Logo" class="logo-img">
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#dimsum">Dim Sum</a></li>
+                        <li><a href="#appetizers">Appetizers</a></li>
+                        <li><a href="#mains">Mains & Noodles</a></li>
+                        <li><a href="#desserts">Desserts</a></li>
+                        <li><a href="#drinks">Drinks</a></li>
+                        <li><a href="#rice">Rice</a></li>
+                        <li><a href="#starters">Specials</a></li>
+                        <li><a href="#fastfood">Fast Food</a></li>
+                        <li><a href="#southindian">South Indian</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">            
+            <h1>Elevated Chinese Fusion</h1>
+            <p>Experience bold, modern flavors born from rich traditions. Handcrafted ingredients, dark ambiance, unforgettable taste.</p>
+        </div>
+    </section>
+
+    <section id="dimsum" class="menu-section">
+        <div class="container">
+            <h2 class="section-title">Dim Sum & Bao</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="Assets/Images/Glazedbao.png" alt="Pork Belly Bao" class="menu-image">
+                    <div class="menu-content">
+                        <h3 class="item-name">Glazed Pork Belly Bao</h3>
+                        <div class="item-price">$11.50</div>
+                        <p class="item-desc">Two fluffy steamed buns filled with slow-braised pork belly, hoisin glaze, and pickled mustard greens.</p>
+                        <div class="item-tags">
+                            <span class="tag">Signature</span>
+                            <span class="tag">Contains Pork</span>
+                        </div>
+                        <button class="add-btn">Feed My Hunger</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="Assets/Images/CrystalShrimpHarGow.png" alt="Har Gow" class="menu-image">
+                    <div class="menu-content">
+                        <h3 class="item-name">Crystal Shrimp Har Gow</h3>
+                        <div class="item-price">$9.50</div>
+                        <p class="item-desc">Delicate, translucent steamed dumplings packed with plump, seasoned shrimp and bamboo shoots.</p>
+                        <div class="item-tags">
+                            <span class="tag">Classic</span>
+                            <span class="tag">Seafood</span>
+                        </div>
+                        <button class="add-btn">Feed My Hunger</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="Assets/Images/blacktruffle.png" alt="Truffle Siu Mai" class="menu-image">
+                    <div class="menu-content">
+                        <h3 class="item-name">Black Truffle Siu Mai</h3>
+                        <div class="item-price">$12.00</div>
+                        <p class="item-desc">Open-faced pork and shrimp dumplings elevated with shaved black truffle and shiitake mushrooms.</p>
+                        <div class="item-tags">
+                            <span class="tag">Premium</span>
+                            <span class="tag">Umami</span>
+                        </div>
+                        <button class="add-btn">Feed My Hunger</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="appetizers" class="menu-section" style="background: var(--bg-alt);">
+        <div class="container">
+            <h2 class="section-title">Appetizers</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="assets/Images/roll.png.png" alt="Spring Rolls" class="menu-image" onerror="this.src='https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&q=80&w=600'">
+                    <div class="menu-content">
+                        <h3 class="item-name">Crispy Spring Rolls</h3>
+                        <div class="item-price">$6.99</div>
+                        <p class="item-desc">Golden fried spring rolls filled with shrimp, pork, and vegetables. Served with sweet chili sauce.</p>
+                        <div class="item-tags">
+                            <span class="tag">Vegetarian Option</span>
+                            <span class="tag">Gluten-Free Sauce</span>
+                        </div>
+                        <button class="add-btn">Feed My Hunger</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="assets/Images/pork dumpling.png" alt="Dumplings" class="menu-image" onerror="this.src='https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&q=80&w=600'">
+                    <div class="menu-content">
+                        <h3 class="item-name">Pork & Chive Dumplings</h3>
+                        <div class="item-price">$8.50</div>
+                        <p class="item-desc">Handmade dumplings with premium pork, fresh chives, and ginger. Pan-fried to perfection.</p>
+                        <div class="item-tags">
+                            <span class="tag">Steamed Option</span>
+                            <span class="tag">Spicy</span>
+                        </div>
+                        <button class="add-btn">Feed My Hunger</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="assets/Images/pancake.png.png" alt="Scallion Pancakes" class="menu-image" onerror="this.src='https://images.unsplash.com/photo-1625938146369-adc83368b421?auto=format&fit=crop&q=80&w=600'">
+                    <div class="menu-content">
+                        <h3 class="item-name">Scallion Pancakes</h3>
+                        <div class="item-price">$5.99</div>
+                        <p class="item-desc">Flaky, crispy pancakes loaded with green onions. Served with ginger-soy dipping sauce.</p>
+                        <div class="item-tags">
+                            <span class="tag">Vegetarian</span>
+                            <span class="tag">Vegan</span>
+                        </div>
+                        <button class="add-btn">Feed My Hunger</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mains" class="menu-section">
+        <div class="container">
+            <h2 class="section-title">Wok & Noodles</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="assets/Images/kungpao.png.png" alt="Kung Pao Chicken" class="menu-image" onerror="this.src='https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&q=80&w=600'">
+                    <div class="menu-content">
+                        <h3 class="item-name">Kung Pao Chicken</h3>
+                        <div class="item-price">$15.99</div>
+                        <p class="item-desc">Diced chicken with peanuts, dried chilies, and vegetables in a smoky, spicy Sichuan sauce.</p>
+                        <div class="item-tags">
+                            <span class="tag">Spicy</span>
+                            <span class="tag">Nuts</span>
+                        </div>
+                        <button class="add-btn">Feed My Hunger</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="assets/Images/dandannoodle.png" alt="Dan Dan Noodles" class="menu-image" onerror="this.src='https://images.unsplash.com/photo-1552611052-3ba9d7397f90?auto=format&fit=crop&q=80&w=600'">
+                    <div class="menu-content">
+                        <h3 class="item-name">Dan Dan Noodles</h3>
+                        <div class="item-price">$12.99</div>
+                        <p class="item-desc">Spicy sesame noodles with ground pork, peanuts, and rich chili oil. A Sichuan classic.</p>
+                        <div class="item-tags">
+                            <span class="tag">Spicy</span>
+                            <span class="tag">House Favorite</span>
+                        </div>
+                        <button class="add-btn">Feed My Hunger</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="assets/Images/chilli mapo tofu.png" alt="Mapo Tofu" class="menu-image" onerror="this.src='https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&q=80&w=600'">
+                    <div class="menu-content">
+                        <h3 class="item-name">Chilli Mapo Tofu</h3>
+                        <div class="item-price">$13.50</div>
+                        <p class="item-desc">Silken tofu in fiery chili-bean sauce with ground pork. Authentic, mouth-numbing heat.</p>
+                        <div class="item-tags">
+                            <span class="tag">Vegetarian Option</span>
+                            <span class="tag">Very Spicy</span>
+                        </div>
+                        <button class="add-btn">Feed My Hunger</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="desserts" class="menu-section" style="background: var(--bg-alt);">
+        <div class="container">
+            <h2 class="section-title">Desserts</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="assets/Images/mangosago.png" alt="Mango Pudding" class="menu-image" onerror="this.src='https://images.unsplash.com/photo-1605634509534-1178a58a989f?auto=format&fit=crop&q=80&w=600'">
+                    <div class="menu-content">
+                        <h3 class="item-name">Mango Sago</h3>
+                        <div class="item-price">$6.50</div>
+                        <p class="item-desc">Chilled, creamy mango pudding swimming with sago pearls and fresh, ripe mango chunks.</p>
+                        <div class="item-tags">
+                            <span class="tag">Refreshing</span>
+                            <span class="tag">Vegetarian</span>
+                        </div>
+                        <button class="add-btn">Feed My Hunger</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="assets/Images/BOBADRINK.PNG" alt="Bubble Tea" class="menu-image" onerror="this.src='https://images.unsplash.com/photo-1558855567-1a440618ff16?auto=format&fit=crop&q=80&w=600'">
+                    <div class="menu-content">
+                        <h3 class="item-name">Brown Sugar Boba</h3>
+                        <div class="item-price">$5.99</div>
+                        <p class="item-desc">Premium milk tea swirled with rich brown sugar syrup and warm, chewy tapioca pearls.</p>
+                        <div class="item-tags">
+                            <span class="tag">Classic</span>
+                            <span class="tag">Vegan Option</span>
+                        </div>
+                        <button class="add-btn">Feed My Hunger</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="Assets/Images/matchacrepecake.png" alt="Matcha Cake" class="menu-image">
+                    <div class="menu-content">
+                        <h3 class="item-name">Matcha Crepe Cake</h3>
+                        <div class="item-price">$8.50</div>
+                        <p class="item-desc">Twenty layers of paper-thin green tea crepes, stacked with light, mildly sweet whipped cream.</p>
+                        <div class="item-tags">
+                            <span class="tag">Decadent</span>
+                            <span class="tag">Chef's Pick</span>
+                        </div>
+                        <button class="add-btn">Feed My Hunger</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="drinks" class="menu-section">
+        <section id="rice" class="menu-section" style="background: var(--bg-alt);">
+    <div class="container">
+        <h2 class="section-title">Rice & Fried Rice</h2>
+        <div class="menu-grid">
+
+            <div class="menu-item">
+                <img src="Assets/Images/chickenfiredrice.png" class="menu-image">
+                <div class="menu-content">
+                    <h3 class="item-name">Chicken Fried Rice</h3>
+                    <div class="item-price">$10.99</div>
+                    <p class="item-desc">Classic wok-tossed rice with chicken, eggs, and vegetables.</p>
+                    <button class="add-btn">Feed My Hunger</button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="Assets/Images/RedFlameSchezanRice.png.jpg" class="menu-image">
+                <div class="menu-content">
+                    <h3 class="item-name">Veg Schezwan Rice</h3>
+                    <div class="item-price">$9.50</div>
+                    <p class="item-desc">Spicy schezwan rice with fresh vegetables.</p>
+                    <button class="add-btn">Feed My Hunger</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+<section id="starters" class="menu-section">
+    <div class="container">
+        <h2 class="section-title">Chef Specials</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+    <img src="Assets/Images/grilledpaneer.png" class="menu-image">
+    <div class="menu-content">
+
+        <h3 class="item-name">GRILLED CHILLY PANEER</h3>
+        <div class="item-price">$11.25</div>
+        <p class="item-desc">Soft paneer cubes tossed in bold schezwan sauce with peppers, garlic, and spring onions.</p>
+        <div class="item-tags">
+            <span class="tag">Spicy</span>
+            <span class="tag">Chef Special</span>
+        </div>
+        <button class="add-btn">Feed My Hunger</button>
+    </div>
+</div>
+            <section id="starters" class="menu-section"></section>
+            <div class="menu-item">
+                <img src="Assets/Images/chillychicken.png" class="menu-image">
+                <div class="menu-content">
+                    <h3 class="item-name">Chilli Chicken</h3>
+                    <div class="item-price">$11.99</div>
+                    <p class="item-desc">Spicy fried chicken tossed in chilli garlic sauce.</p>
+                    <button class="add-btn">Feed My Hunger</button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="Assets/Images/paneertikka.png" class="menu-image">
+                <div class="menu-content">
+                    <h3 class="item-name">Paneer Tikka</h3>
+                    <div class="item-price">$10.50</div>
+                    <p class="item-desc">Grilled paneer cubes with Indian spices.</p>
+                    <button class="add-btn">Feed My Hunger</button>
+                </div>
+            </div>
+<div class="menu-item">
+    <img src="Assets/Images/dragonchicken.png" class="menu-image">
+    <div class="menu-content">
+        <h3 class="item-name">Dragon Chicken</h3>
+        <div class="item-price">$12.50</div>
+        <p class="item-desc">Crispy chicken tossed in fiery dragon sauce with garlic, chillies, and sesame.</p>
+        <div class="item-tags">
+            <span class="tag">Spicy</span>
+            <span class="tag">Chef Special</span>
+        </div>
+        <button class="add-btn">Feed My Hunger</button>
+    </div>
+</div>
+
+<div class="menu-item">
+    <img src="Assets/Images/HONEYCHILIPOTATO.PNG" class="menu-image">
+    <div class="menu-content">
+        <h3 class="item-name">Honey Chilli Potato</h3>
+        <div class="item-price">$9.99</div>
+        <p class="item-desc">Crispy potato fingers glazed in sweet & spicy honey chilli sauce.</p>
+        <div class="item-tags">
+            <span class="tag">Vegetarian</span>
+            <span class="tag">Popular</span>
+        </div>
+        <button class="add-btn">Feed My Hunger</button>
+    </div>
+</div>
+
+
+
+            <section id="fastfood" class="menu-section" style="background: var(--bg-alt);">
+    <div class="container">
+        <h2 class="section-title">Fast Food</h2>
+        <div class="menu-grid">
+
+            <div class="menu-item">
+                <img src="Assets/Images/cheeseburger.png" class="menu-image">
+                <div class="menu-content">
+                    <h3 class="item-name">Cheese Burger</h3>
+                    <div class="item-price">$7.99</div>
+                    <p class="item-desc">Juicy beef burger with melted cheese and sauces.</p>
+                    <button class="add-btn">Feed My Hunger</button>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="Assets/Images/pizza.png" class="menu-image">
+                <div class="menu-content">
+                    <h3 class="item-name">Loaded Pizza</h3>
+                    <div class="item-price">$12.99</div>
+                    <p class="item-desc">Cheesy pizza topped with veggies & chicken.</p>
+                    <button class="add-btn">Feed My Hunger</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+        </div>
+    </div>
+</section>
+
+</section>
+        <div class="container">
+            <h2 class="section-title">Signature Drinks</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="Assets/Images/Jasmine.png" alt="Yuzu Spritz" class="menu-image">
+                    <div class="menu-content">
+                        <h3 class="item-name">Jasmine Yuzu Spritz</h3>
+                        <div class="item-price">$6.00</div>
+                        <p class="item-desc">Cold-brewed jasmine green tea mixed with sparkling water and a bright splash of yuzu citrus.</p>
+                        <div class="item-tags">
+                            <span class="tag">Sparkling</span>
+                        </div>
+                        <button class="add-btn">Feed My Hunger</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="Assets/Images/LycheeRoseLemonade.png" alt="Lychee Lemonade" class="menu-image">
+                    <div class="menu-content">
+                        <h3 class="item-name">Lychee Rose Lemonade</h3>
+                        <div class="item-price">$5.50</div>
+                        <p class="item-desc">Sweet muddled lychee and fragrant rose water blended with fresh-squeezed artisanal lemonade.</p>
+                        <div class="item-tags">
+                            <span class="tag">Fruity</span>
+                        </div>
+                        <button class="add-btn">Feed My Hunger</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="Assets/Images/Smoked drink.png.png" alt="Oolong Cold Brew" class="menu-image">
+                    <div class="menu-content">
+                        <h3 class="item-name">Smoked Oolong Cold Brew</h3>
+                        <div class="item-price">$4.50</div>
+                        <p class="item-desc">Dark roasted oolong tea, slow-steeped for 18 hours. Deep, complex, and lightly sweetened.</p>
+                        <div class="item-tags">
+                            <span class="tag">Caffeinated</span>
+                        </div>
+                        <button class="add-btn">Feed My Hunger</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="order-section">
+        <section id="southindian" class="menu-section" style="background: var(--bg-alt);">
+        <div class="container">
+            <h2 class="section-title">South Indian</h2>
+            <div class="menu-grid">
+                
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&q=80&w=600" alt="Masala Dosa" class="menu-image" onerror="this.src='https://images.unsplash.com/photo-1589301760014-d929f39ce9b0?auto=format&fit=crop&q=80&w=600'">
+                    <div class="menu-content">
+                        <h3 class="item-name">Classic Masala Dosa</h3>
+                        <div class="item-price">$8.50</div>
+                        <p class="item-desc">Crispy fermented crepe stuffed with a spiced potato filling. Served with fresh coconut chutney and tangy sambar.</p>
+                        <div class="item-tags">
+                            <span class="tag">Vegan</span>
+                            <span class="tag">Gluten-Free</span>
+                        </div>
+                        <button class="add-btn">Feed My Hunger</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1645177628172-a94c1f96e6db?auto=format&fit=crop&q=80&w=600" alt="Idli Sambar" class="menu-image">
+                    <div class="menu-content">
+                        <h3 class="item-name">Steamed Idli Sambar</h3>
+                        <div class="item-price">$6.99</div>
+                        <p class="item-desc">Soft, fluffy steamed rice and lentil cakes. A comforting classic served steaming hot with deeply flavorful lentil stew.</p>
+                        <div class="item-tags">
+                            <span class="tag">Healthy</span>
+                            <span class="tag">Vegan</span>
+                        </div>
+                        <button class="add-btn">Feed My Hunger</button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&q=80&w=600" alt="Medu Vada" class="menu-image">
+                    <div class="menu-content">
+                        <h3 class="item-name">Crispy Medu Vada</h3>
+                        <div class="item-price">$7.50</div>
+                        <p class="item-desc">Golden, deep-fried savory lentil doughnuts—crisp on the outside and soft inside. Perfectly paired with fresh chutneys.</p>
+                        <div class="item-tags">
+                            <span class="tag">Vegetarian</span>
+                            <span class="tag">Crispy</span>
+                        </div>
+                        <button class="add-btn">Feed My Hunger</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+        <div class="container">
+            <h2 style="font-size: 2.8rem; margin-bottom: 1rem; color: var(--text-main); letter-spacing: 2px;">Ready to Elevate Your Night?</h2>
+            <p style="font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2rem;">Order online for pickup or delivery. 10% off your first modern feast.</p>
+            <a href="#" class="order-btn">Secure Your Order</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Cafe Maqdoom. All rights reserved.</p>
+            <p>&copy; 2026 Cafe Maqdoom. Made By Amanjeet Singh.</p>
+        </div>
+    </footer>
+</body>
+</html>
